@@ -66,7 +66,6 @@ if (hasRequiredParameters) {
           quizContainer.innerHTML = "";
 
           const quizInfoDiv = document.createElement("div");
-          quizInfoDiv.classList.add("quiz-info");
           quizInfoDiv.innerHTML = `<p>${quizData.quizTitle}<span>${quizData.quizId} | Date: ${quizData.creationDate}</span></p>`;
           quizInfoDiv.classList.add("qzinfo");
           quizContainer.appendChild(quizInfoDiv);
@@ -287,7 +286,7 @@ function generateRandomColor(minBrightness = 50, maxBrightness = 200) {
     blue = getRandomComponent();
     brightness = (299 * red + 587 * green + 114 * blue) / 1000;
   } while (brightness < minBrightness || brightness > maxBrightness);
-  const randomColor = `rgb(${red},${green},${blue})`;
+  const randomColor = `rgba(${red},${green},${blue},0.8)`;
   return randomColor;
 }
 
@@ -300,12 +299,14 @@ function ctrlqzadt(e) {
     var qzstElement = document.createElement("div");
     qzstElement.className = "qzaldt";
     if (res[k].QState === "Private") {
-      qzstElement.style.background = "#b1b1b1";
+      qzstElement.style.background = "#b1b1b1b3";
     } else {
       qzstElement.style.background = generateRandomColor(125, 150);
     }
     qzstElement.innerHTML = `<div onclick="opnqznw(this)">
-  <p class="qztt">${JSON.parse(atob(res[k].QZdata)).quizTitle}</p>
+  <p class="qztt">${
+    JSON.parse(atob(res[k].QZdata)).quizTitle
+  }<span class="spntkqz"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-box-arrow-in-up-right" viewBox="0 0 16 16"> <path fill-rule="evenodd" d="M6.364 13.5a.5.5 0 0 0 .5.5H13.5a1.5 1.5 0 0 0 1.5-1.5v-10A1.5 1.5 0 0 0 13.5 1h-10A1.5 1.5 0 0 0 2 2.5v6.636a.5.5 0 1 0 1 0V2.5a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 .5.5v10a.5.5 0 0 1-.5.5H6.864a.5.5 0 0 0-.5.5"/> <path fill-rule="evenodd" d="M11 5.5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793l-8.147 8.146a.5.5 0 0 0 .708.708L10 6.707V10.5a.5.5 0 0 0 1 0z"/> </svg></span></p>
   <p class="qzid" style="display:none;">${res[k].QId}</p>
   <p class="qzps" style="display:none;">${res[k].QPass}</p>
   <p class="qzst">${res[k].QState}</p>
