@@ -363,6 +363,7 @@ a {
   max-height: 210px !important;
   overflow-y: auto !important;
   font-size: 18px;
+  line-height: 25px;
 }
 #clsinf {
   float: right;
@@ -376,6 +377,27 @@ a {
 }
 #clsinf:hover {
   opacity: 0.8;
+}
+.qdanswrd {
+  font-size: 16px;
+  margin-right: 5px;
+}
+.qdanswrd span {
+  padding-bottom: 4px;
+  border-bottom: 1px solid white;
+  line-height: 25px;
+}
+.qzansw {
+  width: 100%;
+}
+.qzansw button {
+  border: none;
+  outline: none;
+  background-color: #949494;
+  border-radius: 4px;
+  font-size: 14px;
+  display: inline-block;
+  margin: 5px;
 }
 @media screen and (max-width: 768px) {
   .option-button {
@@ -399,5 +421,9 @@ a {
   }
   .qzinfo span {
     font-size: 10px;
+  }
+  #quiz-container .questionstcon {
+    font-size: 16px;
+    line-height: 22px;
   }
 }
