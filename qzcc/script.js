@@ -295,6 +295,16 @@ function ctrlqzadt(e) {
   var len = res.length;
   const divElement = document.getElementById("prevcont");
   divElement.innerHTML = "";
+
+  function shuffle(array) {
+    for (let i = array.length - 1; i > 1; i--) {
+      const j = Math.floor(Math.random() * (i - 1)) + 1;
+      [array[i], array[j]] = [array[j], array[i]];
+    }
+  }
+
+  shuffle(res);
+
   for (var k = len - 1; k >= 1; k--) {
     var qzstElement = document.createElement("div");
     qzstElement.className = "qzaldt";
@@ -304,18 +314,20 @@ function ctrlqzadt(e) {
       qzstElement.style.background = generateRandomColor(125, 150);
     }
     qzstElement.innerHTML = `<div onclick="opnqznw(this)">
-  <p class="qztt">${
-    JSON.parse(atob(res[k].QZdata)).quizTitle
-  }<span class="spntkqz"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-box-arrow-in-up-right" viewBox="0 0 16 16"> <path fill-rule="evenodd" d="M6.364 13.5a.5.5 0 0 0 .5.5H13.5a1.5 1.5 0 0 0 1.5-1.5v-10A1.5 1.5 0 0 0 13.5 1h-10A1.5 1.5 0 0 0 2 2.5v6.636a.5.5 0 1 0 1 0V2.5a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 .5.5v10a.5.5 0 0 1-.5.5H6.864a.5.5 0 0 0-.5.5"/> <path fill-rule="evenodd" d="M11 5.5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793l-8.147 8.146a.5.5 0 0 0 .708.708L10 6.707V10.5a.5.5 0 0 0 1 0z"/> </svg></span></p>
+  <p class="qztt">${JSON.parse(atob(res[k].QZdata)).quizTitle}
+  <span class="spntkqz"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-box-arrow-in-up-right" viewBox="0 0 16 16">
+  <path fill-rule="evenodd" d="M6.364 13.5a.5.5 0 0 0 .5.5H13.5a1.5 1.5 0 0 0 1.5-1.5v-10A1.5 1.5 0 0 0 13.5 1h-10A1.5 1.5 0 0 0 2 2.5v6.636a.5.5 0 1 0 1 0V2.5a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 .5.5v10a.5.5 0 0 1-.5.5H6.864a.5.5 0 0 0-.5.5"/>
+  <path fill-rule="evenodd" d="M11 5.5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793l-8.147 8.146a.5.5 0 0 0 .708.708L10 6.707V10.5a.5.5 0 0 0 1 0z"/>
+  </svg></span></p>
   <p class="qzid" style="display:none;">${res[k].QId}</p>
   <p class="qzps" style="display:none;">${res[k].QPass}</p>
   <p class="qzst">${res[k].QState}</p>
   <p class="qzdt">Date: ${
     JSON.parse(atob(res[k].QZdata)).creationDate
-  }</p></div>
-  `;
+  }</p></div>`;
     divElement.appendChild(qzstElement);
   }
+
   divElement.innerHTML += `<button id="rfshqzdt" onclick="getqzdt()">Refresh</button>`;
 }
 
