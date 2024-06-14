@@ -108,7 +108,7 @@ button:hover {
   opacity: 0.8;
 }
 #noteend {
-  bottom: 45px;
+  bottom: 40px;
   left: 10px;
   position: fixed;
   color: #f4f4f4;
@@ -311,18 +311,31 @@ a {
   height: 40px;
   color: white;
 }
-#qzlnkfnc {
-  margin-top: 70px;
-  max-width: 600px;
+#infolnkcp {
+  top: 0px;
+  width: 100%;
+  left: 0px;
+  position: fixed;
+  height: 100vh;
   justify-content: center;
   align-items: center;
-  background-color: #000000b7;
+  background-color: #4233025b;
+}
+#qzlnkfnc {
+  width: 90%;
+  margin-top: 30vh;
+  max-width: 550px;
+  justify-content: center;
+  align-items: center;
+  background-color: #000000ef;
   padding: 10px;
   border-radius: 10px;
   font-size: 14px;
+  border: 2px solid white;
 }
 #qzlnkfnc span {
   color: #dadada;
+  margin-bottom: 10px;
 }
 #lnkelm {
   width: 100%;
@@ -336,8 +349,7 @@ a {
   display: block;
 }
 #lnkelm input {
-  width: 100%;
-  max-width: 500px;
+  width: 98%;
   border: 2px solid #f47f7fb8;
   border-radius: 5px;
   padding: 2px;
@@ -347,8 +359,7 @@ a {
 
 #emdelm input {
   margin-top: 5px;
-  width: 100%;
-  max-width: 500px;
+  width: 98%;
   border: 2px solid #f47f7fb8;
   border-radius: 5px;
   padding: 2px;
@@ -378,8 +389,9 @@ a {
 #clsinf:hover {
   opacity: 0.8;
 }
+
 .qdanswrd {
-  font-size: 16px;
+  font-size: 14px;
   margin-right: 5px;
 }
 .qdanswrd span {
@@ -389,13 +401,15 @@ a {
 }
 .qzansw {
   width: 100%;
+  font-size: 14px;
+  padding-left: 20px;
+  padding-top: 5px;
 }
 .qzansw button {
   border: none;
   outline: none;
   background-color: #949494;
   border-radius: 4px;
-  font-size: 14px;
   display: inline-block;
   margin: 5px;
 }
