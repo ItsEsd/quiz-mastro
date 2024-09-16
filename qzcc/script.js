@@ -51,11 +51,14 @@ if (hasRequiredParameters) {
         const firstRecord = parsedData.records[0];
         const QId = firstRecord.QId;
         const QPass = firstRecord.QPass;
-        const quizData = JSON.parse(atob(firstRecord.QZdata));
-        const questions = JSON.parse(atob(firstRecord.QSdata));
+        const quizData = JSON.parse(
+          decodeURIComponent(escape(window.atob(firstRecord.QZdata)))
+        );
+        const questions = JSON.parse(
+          decodeURIComponent(escape(window.atob(firstRecord.QSdata)))
+        );
         const USER = firstRecord.USER;
         const QState = firstRecord.QState;
-
         let currentQuestion = 1;
 
         const userAnswers = [];
