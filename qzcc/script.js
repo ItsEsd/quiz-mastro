@@ -1,7 +1,7 @@
 "use strict";
 
 const loca = window.location.hostname;
-if (loca === "mastrowall.com") {
+if (loca === "quiz.mastrowall.com") {
   document.body.style.display = "block";
 } else {
   document.body.innerHTML = `
