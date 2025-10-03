@@ -308,7 +308,7 @@ function getIndvQuiz(parameters, action) {
           passDiv.id = "passDiv";
           passDiv.innerHTML = `
               <div><label for="quizPassword">Enter Quiz Pass:
-              <input type="text" id="quizPassword" autocomplete="off" placeholder="Quiz Pass"/></label><p id="notifyincrt" style="display:none">Incorrect password. Try again.</p>
+              <input type="text" id="quizPassword" autocomplete="off" placeholder="Quiz Pass"/></label><p id="notifyincrt" style="display:none">Incorrect pass. Try again.</p>
               <button onclick="checkPassword('${QPass}')" class="pvtqzps">Go</button>
               <button onclick="closePasswordDiv()" class="pvtqzcls">Close</button></div>
               `;
