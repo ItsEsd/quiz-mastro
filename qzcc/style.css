@@ -23,7 +23,8 @@ body {
 }
 
 .option-button.selected {
-  background-color: #8d8d8d;
+  background-color: #b60000;
+  color: white;
 }
 .optndv {
   padding: 20px;
@@ -294,6 +295,11 @@ a {
   border-bottom-left-radius: 10px;
   color: #282828;
   text-align: right;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  font-size: 14px;
 }
 .spntkqz {
   float: right;

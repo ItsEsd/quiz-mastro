@@ -180,16 +180,13 @@ function getIndvQuiz(parameters, action) {
 
           const optionsDiv = document.createElement("div");
           const options = questions[currentQuestion - 1].options;
+
           for (const option in options) {
             const optionButton = document.createElement("button");
             optionButton.textContent = options[option];
             optionButton.classList.add("option-button");
 
-            if (
-              selectedButtonInfo &&
-              selectedButtonInfo.button.textContent === options[option]
-            ) {
-              optionButton.style.cssText = selectedButtonInfo.css;
+            if (userAnswers[currentQuestion - 1] === option) {
               optionButton.classList.add("selected");
             }
 
@@ -198,6 +195,7 @@ function getIndvQuiz(parameters, action) {
             );
             optionsDiv.appendChild(optionButton);
           }
+
           optionsDiv.classList.add("optndv");
           indvhead.appendChild(optionsDiv);
 
@@ -253,12 +251,13 @@ function getIndvQuiz(parameters, action) {
           optionButtons.forEach((button) =>
             button.classList.remove("selected")
           );
-          event.target.classList.add("selected");
 
-          selectedButtonInfo = {
-            button: event.target,
-            css: event.target.style.cssText,
-          };
+          const clickedBtn = [...optionButtons].find(
+            (btn) =>
+              btn.textContent ===
+              questions[currentQuestion - 1].options[selectedOption]
+          );
+          if (clickedBtn) clickedBtn.classList.add("selected");
         }
 
         function navigateQuestion(direction) {
@@ -295,7 +294,7 @@ function getIndvQuiz(parameters, action) {
             }
           }
 
-          const resultMessage = `You got ${correctCount} out of ${questions.length} questions correct.`;
+          const resultMessage = `<p>You got <b>${correctCount}</b> out of <b>${questions.length}</b> questions <b>correct</b>.</p>`;
           showNotification(resultMessage);
         }
 
@@ -376,7 +375,7 @@ function getIndvQuiz(parameters, action) {
         };
       }
     } else if (xhr.readyState === 4 && xhr.status !== 200) {
-      showNotification("Error: Unable to fetch data");
+      showNotification("<p>Error: Unable to fetch data</p>");
     }
   };
 
@@ -506,6 +505,13 @@ function renderQuizList(data) {
   divElement.innerHTML = "";
   let ttlquiz = 0;
 
+  // 🔀 Shuffle the quiz list before rendering
+  data = data.slice(); // make a shallow copy to avoid mutating original
+  for (let i = data.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [data[i], data[j]] = [data[j], data[i]];
+  }
+
   data.forEach((qz) => {
     const qzData = qz._parsed;
     ttlquiz++;
@@ -526,7 +532,11 @@ function renderQuizList(data) {
             </svg>
           </span>
         </p>
-        <p class="qzst">${qz.QState}</p>
+        <p class="qzst">${
+          qz.USER
+        } <svg xmlns="http://www.w3.org/2000/svg" height="16px" viewBox="0 -960 960 960" width="16px" fill="#282828"><path d="M360-240ZM40-160v-112q0-34 17.5-62.5T104-378q62-31 126-46.5T360-440q32 0 64.5 3.5T489-425q-13 17-22.5 35.5T451-351q-23-5-45.5-7t-45.5-2q-56 0-111 13.5T140-306q-9 5-14.5 14t-5.5 20v32h323q4 22 11 42t18 38H40Zm320-320q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47Zm400-160q0 66-47 113t-113 47q-11 0-28-2.5t-28-5.5q27-32 41.5-71t14.5-81q0-42-14.5-81T544-792q14-5 28-6.5t28-1.5q66 0 113 47t47 113Zm-400 80q33 0 56.5-23.5T440-640q0-33-23.5-56.5T360-720q-33 0-56.5 23.5T280-640q0 33 23.5 56.5T360-560Zm0-80Zm320 440q34 0 56.5-20t23.5-60q1-34-22.5-57T680-360q-34 0-57 23t-23 57q0 34 23 57t57 23Zm0 80q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 23-5.5 43.5T818-198L920-96l-56 56-102-102q-18 11-38.5 16.5T680-120Z"/></svg> ${
+      qz.QState
+    }</p>
         <p class="qzdt"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"  fill="#282828"><path d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Zm280 240q-17 0-28.5-11.5T440-440q0-17 11.5-28.5T480-480q17 0 28.5 11.5T520-440q0 17-11.5 28.5T480-400Zm-160 0q-17 0-28.5-11.5T280-440q0-17 11.5-28.5T320-480q17 0 28.5 11.5T360-440q0 17-11.5 28.5T320-400Zm320 0q-17 0-28.5-11.5T600-440q0-17 11.5-28.5T640-480q17 0 28.5 11.5T680-440q0 17-11.5 28.5T640-400ZM480-240q-17 0-28.5-11.5T440-280q0-17 11.5-28.5T480-320q17 0 28.5 11.5T520-280q0 17-11.5 28.5T480-240Zm-160 0q-17 0-28.5-11.5T280-280q0-17 11.5-28.5T320-320q17 0 28.5 11.5T360-280q0 17-11.5 28.5T320-240Zm320 0q-17 0-28.5-11.5T600-280q0-17 11.5-28.5T640-320q17 0 28.5 11.5T680-280q0 17-11.5 28.5T640-240Z"/></svg> ${formatReadableDate(
           qzData.creationDate
         )}</p>
@@ -564,36 +574,45 @@ function safeParseDate(dateStr) {
 }
 
 function applyQuizFilters() {
-  const searchVal = document.getElementById("searchQuiz").value.toLowerCase();
+  const searchVal = document
+    .getElementById("searchQuiz")
+    .value.trim()
+    .toLowerCase();
   const sortVal = document.getElementById("sortDate").value;
 
   let filtered = quizData.filter((qz) => {
     const qzData = qz._parsed;
-    return qzData.quizTitle.toLowerCase().includes(searchVal);
+
+    const inTitle = qzData.quizTitle?.toLowerCase().includes(searchVal);
+    const inState = qz.QState?.toLowerCase().includes(searchVal);
+
+    return !searchVal || inTitle || inState;
   });
 
   if (sortVal === "newest") {
     filtered.sort((a, b) => {
       const da = safeParseDate(a._parsed.creationDate);
       const db = safeParseDate(b._parsed.creationDate);
-      if (!da || !db) return 0;
-      return db - da;
+      return (db || 0) - (da || 0);
     });
   } else if (sortVal === "oldest") {
     filtered.sort((a, b) => {
       const da = safeParseDate(a._parsed.creationDate);
       const db = safeParseDate(b._parsed.creationDate);
-      if (!da || !db) return 0;
-      return da - db;
+      return (da || 0) - (db || 0);
     });
+  } else if (sortVal === "random") {
+    for (let i = filtered.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [filtered[i], filtered[j]] = [filtered[j], filtered[i]];
+    }
   }
 
   renderQuizList(filtered);
+
+  // reset scroll
   const divElement = document.getElementById("prevcont");
-  divElement.scrollTo({
-    top: 0,
-    behavior: "smooth",
-  });
+  divElement.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -648,7 +667,7 @@ function showNotification(message) {
   const overlay = document.getElementById("notifOverlay");
   const msgDiv = document.getElementById("notifMessage");
 
-  msgDiv.textContent = message;
+  msgDiv.innerHTML = message;
   overlay.style.display = "block";
 }
 
