@@ -1,5 +1,4 @@
 "use strict";
-
 const loca = window.location.hostname;
 if (loca === "quiz.mastrowall.com") {
   document.body.style.display = "block";
@@ -485,7 +484,7 @@ function ctrlqzadt(e) {
       return qz;
     })
     .filter(Boolean);
-
+  quizData = quizData.reverse();
   renderQuizList(quizData);
 }
 function formatReadableDate(dateStr) {
@@ -504,13 +503,6 @@ function renderQuizList(data) {
   const divElement = document.getElementById("prevcont");
   divElement.innerHTML = "";
   let ttlquiz = 0;
-
-  // 🔀 Shuffle the quiz list before rendering
-  data = data.slice(); // make a shallow copy to avoid mutating original
-  for (let i = data.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [data[i], data[j]] = [data[j], data[i]];
-  }
 
   data.forEach((qz) => {
     const qzData = qz._parsed;
@@ -578,16 +570,20 @@ function applyQuizFilters() {
     .getElementById("searchQuiz")
     .value.trim()
     .toLowerCase();
-  const sortVal = document.getElementById("sortDate").value;
+  let sortVal = document.getElementById("sortDate").value;
 
   let filtered = quizData.filter((qz) => {
     const qzData = qz._parsed;
 
+    // search in title, user, or state
     const inTitle = qzData.quizTitle?.toLowerCase().includes(searchVal);
     const inState = qz.QState?.toLowerCase().includes(searchVal);
 
     return !searchVal || inTitle || inState;
   });
+
+  // ✅ default to "newest" if no sort option selected
+  if (!sortVal) sortVal = "newest";
 
   if (sortVal === "newest") {
     filtered.sort((a, b) => {
@@ -610,7 +606,6 @@ function applyQuizFilters() {
 
   renderQuizList(filtered);
 
-  // reset scroll
   const divElement = document.getElementById("prevcont");
   divElement.scrollTo({ top: 0, behavior: "smooth" });
 }
