@@ -308,7 +308,6 @@ a {
   position: absolute;
   bottom: 15px;
   left: 5px;
-  /* text-align: right; */
   z-index: 999;
   color: #ededed;
   font-size: 12px;
@@ -317,8 +316,12 @@ a {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 2px;
+  gap: 4px;
   color: #282828;
+}
+.qzdt svg {
+  height: 14px;
+  width: 14px;
 }
 #passDiv {
   top: 0px;
@@ -511,6 +514,53 @@ a {
   border-radius: 4px;
   display: inline-block;
   margin: 5px;
+}
+
+/* Overlay background */
+#notifOverlay {
+  display: none; /* hidden by default */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 9999;
+}
+#notifyincrt {
+  color: #b70202;
+  font-size: 15px;
+  text-align: center;
+}
+/* Centered dialog */
+#notifDialog {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #ffba59;
+  padding: 20px 30px;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+  min-width: 300px;
+  text-align: center;
+  font-family: sans-serif;
+}
+
+#notifDialog button {
+  width: 100%;
+  margin-top: 15px;
+  padding: 8px 16px;
+  border: none;
+  background: #363636;
+  color: #fff;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#notifDialog button:hover {
+  opacity: 0.8;
 }
 @media screen and (max-width: 768px) {
   .option-button {

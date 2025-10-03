@@ -1,4 +1,48 @@
 "use strict";
+
+const loca = window.location.hostname;
+if (loca === "mastrowall.com") {
+  document.body.style.display = "block";
+} else {
+  document.body.innerHTML = `
+    <div id="blockedMessage">
+      <h1>Access Denied</h1>
+      <p>This page cannot be viewed from your location.</p>
+    </div>
+  `;
+
+  const style = document.createElement("style");
+  style.textContent = `
+    body, html {
+      height: 100%;
+      margin: 0;
+      font-family: sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    #blockedMessage {
+      text-align: center;
+      padding: 30px 40px;
+      background: #fff;
+      border: 2px solid #bd0606ff;
+      border-radius: 10px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    }
+    #blockedMessage h1 {
+      margin: 0 0 10px 0;
+      font-size: 28px;
+      color: #ffba59;
+    }
+    #blockedMessage p {
+      margin: 0;
+      font-size: 16px;
+      color: #333;
+    }
+  `;
+  document.head.appendChild(style);
+}
+
 function getURLParameter(url, parameter) {
   const urlSearchParams = new URLSearchParams(new URL(url).search);
   return urlSearchParams.get(parameter);
@@ -252,7 +296,7 @@ function getIndvQuiz(parameters, action) {
           }
 
           const resultMessage = `You got ${correctCount} out of ${questions.length} questions correct.`;
-          alert(resultMessage);
+          showNotification(resultMessage);
         }
 
         if (QState === "Private") {
@@ -264,7 +308,7 @@ function getIndvQuiz(parameters, action) {
           passDiv.id = "passDiv";
           passDiv.innerHTML = `
               <div><label for="quizPassword">Enter Quiz Pass:
-              <input type="text" id="quizPassword" autocomplete="off" placeholder="Quiz Pass"/></label>
+              <input type="text" id="quizPassword" autocomplete="off" placeholder="Quiz Pass"/></label><p id="notifyincrt" style="display:none">Incorrect password. Try again.</p>
               <button onclick="checkPassword('${QPass}')" class="pvtqzps">Go</button>
               <button onclick="closePasswordDiv()" class="pvtqzcls">Close</button></div>
               `;
@@ -330,13 +374,9 @@ function getIndvQuiz(parameters, action) {
             document.body.removeChild(notification);
           }, 2000);
         };
-
-        // document
-        //   .querySelector(".submit-button")
-        //   .addEventListener("click", submitQuiz);
       }
     } else if (xhr.readyState === 4 && xhr.status !== 200) {
-      alert("Error: Unable to fetch data");
+      showNotification("Error: Unable to fetch data");
     }
   };
 
@@ -461,47 +501,9 @@ function formatReadableDate(dateStr) {
   return `${weekday} ${day}, ${month}, ${year}`;
 }
 
-// function renderQuizList(data) {
-//   const divElement = document.getElementById("prevcont");
-//   divElement.innerHTML = "";
-//   let ttlquiz = 0;
-//   data.forEach((qz) => {
-//     const qzData = qz._parsed;
-//     ttlquiz++;
-//     console.log(qzData);
-//     const qzstElement = document.createElement("div");
-//     qzstElement.className = "qzaldt";
-//     qzstElement.style.background =
-//       qz.QState === "Private" ? "#cacacab3" : generateRandomColor(125, 150);
-
-//     qzstElement.innerHTML = `
-//       <div>
-//         <p class="qztt">${
-//           qzData.quizTitle
-//         }<span class="spntkqz" onclick="event.stopPropagation();window.open('https://quiz.mastrowall.com?qid=${
-//       qz.QId
-//     }&v=${
-//       qz.QPass
-//     }')"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-box-arrow-in-up-right" viewBox="0 0 16 16"> <path fill-rule="evenodd" d="M6.364 13.5a.5.5 0 0 0 .5.5H13.5a1.5 1.5 0 0 0 1.5-1.5v-10A1.5 1.5 0 0 0 13.5 1h-10A1.5 1.5 0 0 0 2 2.5v6.636a.5.5 0 1 0 1 0V2.5a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 .5.5v10a.5.5 0 0 1-.5.5H6.864a.5.5 0 0 0-.5.5"/> <path fill-rule="evenodd" d="M11 5.5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793l-8.147 8.146a.5.5 0 0 0 .708.708L10 6.707V10.5a.5.5 0 0 0 1 0z"/> </svg></span></p>
-//         <p class="qzid" style="display:none;">${qz.QId}</p>
-//         <p class="qzps" style="display:none;">${qz.QPass}</p>
-//         <p class="qzst">${qz.QState}</p>
-//         <p class="qzdt">📅 ${formatReadableDate(qzData.creationDate)}</p>
-//       </div>
-//     `;
-
-//     qzstElement.addEventListener("click", () => {
-//       console.log("clicked");
-//       handleQuizParameters({ qid: qz.QId, v: qz.QPass });
-//     });
-//     divElement.appendChild(qzstElement);
-//   });
-//   document.getElementById("ttlquiz").textContent = "(" + ttlquiz + ")";
-//   divElement.innerHTML += `<button id="rfshqzdt" onclick="getqzdt()">Refresh</button>`;
-// }
 function renderQuizList(data) {
   const divElement = document.getElementById("prevcont");
-  divElement.innerHTML = ""; // Clear previous content
+  divElement.innerHTML = "";
   let ttlquiz = 0;
 
   data.forEach((qz) => {
@@ -513,7 +515,6 @@ function renderQuizList(data) {
     qzstElement.style.background =
       qz.QState === "Private" ? "#cacacab3" : generateRandomColor(125, 150);
 
-    // Inner HTML for quiz content
     qzstElement.innerHTML = `
       <div>
         <p class="qztt">
@@ -526,18 +527,18 @@ function renderQuizList(data) {
           </span>
         </p>
         <p class="qzst">${qz.QState}</p>
-        <p class="qzdt">📅 ${formatReadableDate(qzData.creationDate)}</p>
+        <p class="qzdt"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"  fill="#282828"><path d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Zm280 240q-17 0-28.5-11.5T440-440q0-17 11.5-28.5T480-480q17 0 28.5 11.5T520-440q0 17-11.5 28.5T480-400Zm-160 0q-17 0-28.5-11.5T280-440q0-17 11.5-28.5T320-480q17 0 28.5 11.5T360-440q0 17-11.5 28.5T320-400Zm320 0q-17 0-28.5-11.5T600-440q0-17 11.5-28.5T640-480q17 0 28.5 11.5T680-440q0 17-11.5 28.5T640-400ZM480-240q-17 0-28.5-11.5T440-280q0-17 11.5-28.5T480-320q17 0 28.5 11.5T520-280q0 17-11.5 28.5T480-240Zm-160 0q-17 0-28.5-11.5T280-280q0-17 11.5-28.5T320-320q17 0 28.5 11.5T360-280q0 17-11.5 28.5T320-240Zm320 0q-17 0-28.5-11.5T600-280q0-17 11.5-28.5T640-320q17 0 28.5 11.5T680-280q0 17-11.5 28.5T640-240Z"/></svg> ${formatReadableDate(
+          qzData.creationDate
+        )}</p>
       </div>
     `;
 
-    // Prevent parent click when clicking the SVG
     const svgSpan = qzstElement.querySelector(".spntkqz");
     svgSpan.addEventListener("click", (e) => {
       e.stopPropagation();
       window.open(`https://quiz.mastrowall.com?qid=${qz.QId}&v=${qz.QPass}`);
     });
 
-    // Click handler for quiz div
     qzstElement.addEventListener("click", () => {
       loadingDiv.style.display = "flex";
       handleQuizParameters(null, { qid: qz.QId, v: qz.QPass }, "main");
@@ -546,17 +547,14 @@ function renderQuizList(data) {
     divElement.appendChild(qzstElement);
   });
 
-  // Update total quiz count
   document.getElementById("ttlquiz").textContent = `(${ttlquiz})`;
 
-  // Add refresh button without breaking existing divs
   const refreshBtn = document.createElement("button");
   refreshBtn.id = "rfshqzdt";
   refreshBtn.textContent = "Refresh";
   refreshBtn.addEventListener("click", getqzdt);
   divElement.appendChild(refreshBtn);
 
-  // Scroll smoothly to top of prevcont
   divElement.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -598,7 +596,6 @@ function applyQuizFilters() {
   });
 }
 
-// ✅ Attach events once DOM is ready
 document.addEventListener("DOMContentLoaded", () => {
   document
     .getElementById("searchQuiz")
@@ -608,7 +605,6 @@ document.addEventListener("DOMContentLoaded", () => {
     .addEventListener("change", applyQuizFilters);
 });
 
-// ✅ Ensure events are attached once DOM is ready
 document.addEventListener("DOMContentLoaded", () => {
   document
     .getElementById("searchQuiz")
@@ -620,7 +616,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
 function checkPassword(correctPassword) {
   var enteredPassword = document.getElementById("quizPassword").value;
-  console.log(enteredPassword, correctPassword);
   if (enteredPassword === atob(correctPassword)) {
     document.getElementById("passDiv").remove();
     document.getElementById("prvtfunct").remove();
@@ -628,7 +623,10 @@ function checkPassword(correctPassword) {
     document.getElementById("indvhead").style.pointerEvents = "auto";
     document.getElementById("prvtfunct").style.display = "none";
   } else {
-    alert("Incorrect password. Try again.");
+    document.getElementById("notifyincrt").style.display = "block";
+    setTimeout(function () {
+      document.getElementById("notifyincrt").style.display = "none";
+    }, 3000);
   }
 }
 
@@ -645,3 +643,15 @@ const loadingDiv = document.querySelector(".loadingcn");
 loadingDiv.addEventListener("click", () => {
   loadingDiv.style.display = "none";
 });
+
+function showNotification(message) {
+  const overlay = document.getElementById("notifOverlay");
+  const msgDiv = document.getElementById("notifMessage");
+
+  msgDiv.textContent = message;
+  overlay.style.display = "block";
+}
+
+function closeNotification() {
+  document.getElementById("notifOverlay").style.display = "none";
+}
