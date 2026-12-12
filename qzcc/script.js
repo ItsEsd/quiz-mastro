@@ -579,10 +579,10 @@ function renderQuizList(data) {
   divElement.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-function safeParseDate(dateStr) {
-  const d = new Date(dateStr);
-  return isNaN(d.getTime()) ? null : d;
-}
+// function safeParseDate(dateStr) {
+//   const d = new Date(dateStr);
+//   return isNaN(d.getTime()) ? null : d;
+// }
 
 function applyQuizFilters() {
   const searchVal = document
@@ -604,17 +604,60 @@ function applyQuizFilters() {
   // ✅ default to "newest" if no sort option selected
   if (!sortVal) sortVal = "newest";
 
+  // if (sortVal === "newest") {
+  //   filtered.sort((a, b) => {
+  //     const da = safeParseDate(a._parsed.creationDate);
+  //     const db = safeParseDate(b._parsed.creationDate);
+  //     return (db || 0) - (da || 0);
+  //   });
+  // } else if (sortVal === "oldest") {
+  //   filtered.sort((a, b) => {
+  //     const da = safeParseDate(a._parsed.creationDate);
+  //     const db = safeParseDate(b._parsed.creationDate);
+  //     return (da || 0) - (db || 0);
+  //   });
+  // } else if (sortVal === "random") {
+  //   for (let i = filtered.length - 1; i > 0; i--) {
+  //     const j = Math.floor(Math.random() * (i + 1));
+  //     [filtered[i], filtered[j]] = [filtered[j], filtered[i]];
+  //   }
+  // }
+
+  function safeParseDate(dateStr) {
+    if (!dateStr) return null;
+
+    const parts = dateStr.split("/");
+    if (parts.length !== 3) return null;
+
+    const [day, month, year] = parts.map(Number);
+
+    const d = new Date(year, month - 1, day);
+
+    // Validate the date
+    if (
+      d.getFullYear() !== year ||
+      d.getMonth() !== month - 1 ||
+      d.getDate() !== day
+    ) {
+      return null;
+    }
+
+    return d;
+  }
+
   if (sortVal === "newest") {
     filtered.sort((a, b) => {
       const da = safeParseDate(a._parsed.creationDate);
       const db = safeParseDate(b._parsed.creationDate);
-      return (db || 0) - (da || 0);
+
+      return (db?.getTime() ?? 0) - (da?.getTime() ?? 0);
     });
   } else if (sortVal === "oldest") {
     filtered.sort((a, b) => {
       const da = safeParseDate(a._parsed.creationDate);
       const db = safeParseDate(b._parsed.creationDate);
-      return (da || 0) - (db || 0);
+
+      return (da?.getTime() ?? 0) - (db?.getTime() ?? 0);
     });
   } else if (sortVal === "random") {
     for (let i = filtered.length - 1; i > 0; i--) {
