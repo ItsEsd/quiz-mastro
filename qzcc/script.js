@@ -57,7 +57,7 @@ const mnurg = "https://script.google.com/macros/s/";
 function handleQuizParameters(
   inputURL = window.location.href,
   customParams = {},
-  action
+  action,
 ) {
   let parameters = {};
 
@@ -70,7 +70,7 @@ function handleQuizParameters(
 
   const requiredParameters = ["qid", "v"];
   const hasRequiredParameters = requiredParameters.every(
-    (param) => param in parameters
+    (param) => param in parameters,
   );
 
   if (hasRequiredParameters) {
@@ -93,7 +93,7 @@ function getIndvQuiz(parameters, action) {
   xhr.open(
     "GET",
     mqurl + "?callback=ctrlres&" + queryString + "&action=rdqz",
-    true
+    true,
   );
 
   xhr.onreadystatechange = function () {
@@ -110,10 +110,10 @@ function getIndvQuiz(parameters, action) {
         const QId = firstRecord.QId;
         const QPass = firstRecord.QPass;
         const quizData = JSON.parse(
-          decodeURIComponent(escape(window.atob(firstRecord.QZdata)))
+          decodeURIComponent(escape(window.atob(firstRecord.QZdata))),
         );
         const questions = JSON.parse(
-          decodeURIComponent(escape(window.atob(firstRecord.QSdata)))
+          decodeURIComponent(escape(window.atob(firstRecord.QSdata))),
         );
         const USER = firstRecord.USER;
         const QState = firstRecord.QState;
@@ -169,9 +169,8 @@ function getIndvQuiz(parameters, action) {
               document.getElementById("indvhead").style.display = "none";
               document.getElementById("prevcont").style.display = "block";
               document.getElementById("shwlkemd").style.display = "none";
-              document.getElementById(
-                "qzlnkfnc"
-              ).innerHTML = `<span id="clsinf" onclick='$("#infolnkcp").hide();'>&times;</span>`;
+              document.getElementById("qzlnkfnc").innerHTML =
+                `<span id="clsinf" onclick='$("#infolnkcp").hide();'>&times;</span>`;
             });
           }
 
@@ -190,7 +189,7 @@ function getIndvQuiz(parameters, action) {
             }
 
             optionButton.addEventListener("click", () =>
-              handleOptionClick(option)
+              handleOptionClick(option),
             );
             optionsDiv.appendChild(optionButton);
           }
@@ -248,13 +247,13 @@ function getIndvQuiz(parameters, action) {
 
           const optionButtons = document.querySelectorAll(".option-button");
           optionButtons.forEach((button) =>
-            button.classList.remove("selected")
+            button.classList.remove("selected"),
           );
 
           const clickedBtn = [...optionButtons].find(
             (btn) =>
               btn.textContent ===
-              questions[currentQuestion - 1].options[selectedOption]
+              questions[currentQuestion - 1].options[selectedOption],
           );
           if (clickedBtn) clickedBtn.classList.add("selected");
         }
@@ -334,9 +333,8 @@ function getIndvQuiz(parameters, action) {
               document.getElementById("prevcont").style.display = "block";
               document.getElementById("shwlkemd").style.display = "none";
               document.getElementById("prvtfunct").style.display = "none";
-              document.getElementById(
-                "qzlnkfnc"
-              ).innerHTML = `<span id="clsinf" onclick='$("#infolnkcp").hide();'>&times;</span>`;
+              document.getElementById("qzlnkfnc").innerHTML =
+                `<span id="clsinf" onclick='$("#infolnkcp").hide();'>&times;</span>`;
             });
           }
         } else {
@@ -422,9 +420,8 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 function getqzdt() {
-  document.getElementById(
-    "prevcont"
-  ).innerHTML = `<h3 style="margin: 20% auto">Loading...</h3>`;
+  document.getElementById("prevcont").innerHTML =
+    `<h3 style="margin: 20% auto">Loading...</h3>`;
   var murlg = "https://script.google.com/macros/s/";
   var curlg =
     murlg +
@@ -462,9 +459,9 @@ function safeDecodeQZdata(qz) {
       Array.prototype.map
         .call(
           atob(qz.QZdata),
-          (c) => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2)
+          (c) => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2),
         )
-        .join("")
+        .join(""),
     );
     return JSON.parse(decoded);
   } catch (err) {
@@ -487,16 +484,38 @@ function ctrlqzadt(e) {
   quizData = quizData.reverse();
   renderQuizList(quizData);
 }
+// function formatReadableDate(dateStr) {
+//   const d = new Date(dateStr);
+//   if (isNaN(d.getTime())) return dateStr;
+
+//   const day = d.getDate();
+//   const weekday = d.toLocaleString("en-US", { weekday: "long" });
+//   const month = d.toLocaleString("en-US", { month: "long" });
+//   const year = d.getFullYear();
+
+//   return `${weekday} ${day}, ${month}, ${year}`;
+// }
+
 function formatReadableDate(dateStr) {
-  const d = new Date(dateStr);
-  if (isNaN(d.getTime())) return dateStr;
+  const parts = dateStr.split("/");
+  if (parts.length !== 3) return dateStr;
 
-  const day = d.getDate();
+  const [day, month, year] = parts.map(Number);
+
+  const d = new Date(year, month - 1, day);
+
+  if (
+    d.getFullYear() !== year ||
+    d.getMonth() !== month - 1 ||
+    d.getDate() !== day
+  ) {
+    return dateStr;
+  }
+
   const weekday = d.toLocaleString("en-US", { weekday: "long" });
-  const month = d.toLocaleString("en-US", { month: "long" });
-  const year = d.getFullYear();
+  const monthName = d.toLocaleString("en-US", { month: "long" });
 
-  return `${weekday} ${day}, ${month}, ${year}`;
+  return `${weekday} ${day}, ${monthName}, ${year}`;
 }
 
 function renderQuizList(data) {
@@ -527,10 +546,10 @@ function renderQuizList(data) {
         <p class="qzst">${
           qz.USER
         } <svg xmlns="http://www.w3.org/2000/svg" height="16px" viewBox="0 -960 960 960" width="16px" fill="#282828"><path d="M360-240ZM40-160v-112q0-34 17.5-62.5T104-378q62-31 126-46.5T360-440q32 0 64.5 3.5T489-425q-13 17-22.5 35.5T451-351q-23-5-45.5-7t-45.5-2q-56 0-111 13.5T140-306q-9 5-14.5 14t-5.5 20v32h323q4 22 11 42t18 38H40Zm320-320q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47Zm400-160q0 66-47 113t-113 47q-11 0-28-2.5t-28-5.5q27-32 41.5-71t14.5-81q0-42-14.5-81T544-792q14-5 28-6.5t28-1.5q66 0 113 47t47 113Zm-400 80q33 0 56.5-23.5T440-640q0-33-23.5-56.5T360-720q-33 0-56.5 23.5T280-640q0 33 23.5 56.5T360-560Zm0-80Zm320 440q34 0 56.5-20t23.5-60q1-34-22.5-57T680-360q-34 0-57 23t-23 57q0 34 23 57t57 23Zm0 80q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 23-5.5 43.5T818-198L920-96l-56 56-102-102q-18 11-38.5 16.5T680-120Z"/></svg> ${
-      qz.QState
-    }</p>
+          qz.QState
+        }</p>
         <p class="qzdt"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"  fill="#282828"><path d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Zm280 240q-17 0-28.5-11.5T440-440q0-17 11.5-28.5T480-480q17 0 28.5 11.5T520-440q0 17-11.5 28.5T480-400Zm-160 0q-17 0-28.5-11.5T280-440q0-17 11.5-28.5T320-480q17 0 28.5 11.5T360-440q0 17-11.5 28.5T320-400Zm320 0q-17 0-28.5-11.5T600-440q0-17 11.5-28.5T640-480q17 0 28.5 11.5T680-440q0 17-11.5 28.5T640-400ZM480-240q-17 0-28.5-11.5T440-280q0-17 11.5-28.5T480-320q17 0 28.5 11.5T520-280q0 17-11.5 28.5T480-240Zm-160 0q-17 0-28.5-11.5T280-280q0-17 11.5-28.5T320-320q17 0 28.5 11.5T360-280q0 17-11.5 28.5T320-240Zm320 0q-17 0-28.5-11.5T600-280q0-17 11.5-28.5T640-320q17 0 28.5 11.5T680-280q0 17-11.5 28.5T640-240Z"/></svg> ${formatReadableDate(
-          qzData.creationDate
+          qzData.creationDate,
         )}</p>
       </div>
     `;
